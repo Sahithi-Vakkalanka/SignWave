@@ -7,3 +7,5 @@ huggingface_hub
 tqdm
 fastapi
 uvicorn[standard]
+pymongo
+python-dotenv

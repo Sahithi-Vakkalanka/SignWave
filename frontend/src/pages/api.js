@@ -16,13 +16,13 @@ export const getAnalytics = async (days, attempts) => attempts?.length ? compute
   ],
 };
 
-const KEY = "signwave-settings";
-const defaults = {
-  name: "Sahithi Vakkalanka", email: "sahithi@example.com", memberSince: "October 2026",
-  photo: "", notifications: true, autoPlay: true, darkMode: false, language: "English",
+const API = `http://${window.location.hostname || "localhost"}:8001/api/settings`;
+
+const request = async (options) => {
+  const res = await fetch(API, options);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.json();
 };
-export const loadSettings = () => {
-  try { return { ...defaults, ...JSON.parse(localStorage.getItem(KEY)) }; }
-  catch { return defaults; }
-};
-export const saveSettings = async (s) => localStorage.setItem(KEY, JSON.stringify(s));
+export const loadSettings = () => request();
+export const saveSettings = (s) =>
+  request({ method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
